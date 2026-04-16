@@ -1,0 +1,19 @@
+
+<%- include('../../partials/header') %>
+<h2><%= livre.titre %></h2>
+<div class="card">
+  <p><strong>Auteur :</strong> <a href="/auteurs/<%= livre.auteur_id %>"><%= livre.auteur_prenom %> <%= livre.auteur_nom %></a></p>
+  <p><strong>Année :</strong> <%= livre.annee_publication || 'Non renseignée' %></p>
+  <p><strong>Genre :</strong> <%= livre.genre || '-' %></p>
+  <p><strong>ISBN :</strong> <%= livre.isbn || '-' %></p>
+  <p><strong>Résumé :</strong> <%= livre.resume || 'Aucun résumé' %></p>
+  <p><strong>Disponible :</strong> <%= livre.disponible ? '✅ Oui' : '❌ Non' %></p>
+  <div class="actions">
+    <a href="/livres/<%= livre.id %>/modifier" class="btn-sm">Modifier</a>
+    <form action="/livres/<%= livre.id %>/supprimer" method="POST" style="display:inline;">
+      <button type="submit" class="btn-sm btn-danger" onclick="return confirm('Supprimer ce livre ?')">Supprimer</button>
+    </form>
+  </div>
+</div>
+<a href="/livres" class="btn">Retour à la liste</a>
+<%- include('../../partials/footer') %>

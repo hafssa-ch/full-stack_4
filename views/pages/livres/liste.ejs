@@ -1,0 +1,32 @@
+
+<%- include('../../partials/header') %>
+<h2>Liste des livres</h2>
+<a href="/livres/ajouter" class="btn btn-primary">➕ Ajouter un livre</a>
+
+<% if (livres.length === 0) { %>
+  <p>Aucun livre trouvé.</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr><th>Titre</th><th>Auteur</th><th>Genre</th><th>Disponible</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% livres.forEach(l => { %>
+        <tr>
+          <td><%= l.titre %></td>
+          <td><%= l.auteur_prenom %> <%= l.auteur_nom %></td>
+          <td><%= l.genre || '-' %></td>
+          <td><%= l.disponible ? '✅ Oui' : '❌ Non' %></td>
+          <td>
+            <a href="/livres/<%= l.id %>" class="btn-sm">Détails</a>
+            <a href="/livres/<%= l.id %>/modifier" class="btn-sm">Modifier</a>
+            <form action="/livres/<%= l.id %>/supprimer" method="POST" style="display:inline;">
+              <button type="submit" class="btn-sm btn-danger" onclick="return confirm('Supprimer ce livre ?')">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../../partials/footer') %>

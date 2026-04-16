@@ -1,0 +1,13 @@
+
+<%- include('../../partials/header') %>
+<h2>Modifier un auteur</h2>
+<form action="/auteurs/<%= auteur.id %>/modifier" method="POST" class="form">
+  <label>Nom : <input type="text" name="nom" value="<%= auteur.nom %>" required></label>
+  <label>Prénom : <input type="text" name="prenom" value="<%= auteur.prenom %>" required></label>
+  <label>Date de naissance : <input type="date" name="date_naissance" value="<%= auteur.date_naissance ? auteur.date_naissance.toISOString().slice(0,10) : '' %>"></label>
+  <label>Nationalité : <input type="text" name="nationalite" value="<%= auteur.nationalite || '' %>"></label>
+  <label>Biographie : <textarea name="biographie" rows="4"><%= auteur.biographie || '' %></textarea></label>
+  <button type="submit" class="btn">Enregistrer</button>
+  <a href="/auteurs/<%= auteur.id %>" class="btn">Annuler</a>
+</form>
+<%- include('../../partials/footer') %>

@@ -1,0 +1,13 @@
+
+<%- include('../../partials/header') %>
+<h2>Ajouter un auteur</h2>
+<form action="/auteurs/ajouter" method="POST" class="form">
+  <label>Nom : <input type="text" name="nom" required></label>
+  <label>Prénom : <input type="text" name="prenom" required></label>
+  <label>Date de naissance : <input type="date" name="date_naissance"></label>
+  <label>Nationalité : <input type="text" name="nationalite"></label>
+  <label>Biographie : <textarea name="biographie" rows="4"></textarea></label>
+  <button type="submit" class="btn">Créer</button>
+  <a href="/auteurs" class="btn">Annuler</a>
+</form>
+<%- include('../../partials/footer') %>

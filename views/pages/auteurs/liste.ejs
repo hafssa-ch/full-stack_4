@@ -1,0 +1,30 @@
+
+<%- include('../../partials/header') %>
+<h2>Liste des auteurs</h2>
+<a href="/auteurs/ajouter" class="btn btn-primary">➕ Ajouter un auteur</a>
+
+<% if (auteurs.length === 0) { %>
+  <p>Aucun auteur trouvé.</p>
+<% } else { %>
+  <table class="table">
+    <thead>
+      <tr><th>Nom complet</th><th>Nationalité</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      <% auteurs.forEach(a => { %>
+        <tr>
+          <td><%= a.prenom %> <%= a.nom %></td>
+          <td><%= a.nationalite || '-' %></td>
+          <td>
+            <a href="/auteurs/<%= a.id %>" class="btn-sm">Détails</a>
+            <a href="/auteurs/<%= a.id %>/modifier" class="btn-sm">Modifier</a>
+            <form action="/auteurs/<%= a.id %>/supprimer" method="POST" style="display:inline;">
+              <button type="submit" class="btn-sm btn-danger" onclick="return confirm('Supprimer cet auteur ?')">Supprimer</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+<% } %>
+<%- include('../../partials/footer') %>

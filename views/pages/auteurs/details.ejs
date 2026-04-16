@@ -1,0 +1,27 @@
+
+<%- include('../../partials/header') %>
+<h2><%= auteur.prenom %> <%= auteur.nom %></h2>
+<div class="card">
+  <p><strong>Nationalité :</strong> <%= auteur.nationalite || 'Non renseignée' %></p>
+  <p><strong>Date de naissance :</strong> <span class="format-date"><%= auteur.date_naissance %></span></p>
+  <p><strong>Biographie :</strong> <%= auteur.biographie || 'Aucune biographie' %></p>
+  <div class="actions">
+    <a href="/auteurs/<%= auteur.id %>/modifier" class="btn-sm">Modifier</a>
+    <form action="/auteurs/<%= auteur.id %>/supprimer" method="POST" style="display:inline;">
+      <button type="submit" class="btn-sm btn-danger" onclick="return confirm('Supprimer cet auteur ?')">Supprimer</button>
+    </form>
+  </div>
+</div>
+
+<h3>Livres de cet auteur</h3>
+<% if (livres.length === 0) { %>
+  <p>Aucun livre enregistré pour cet auteur.</p>
+<% } else { %>
+  <ul>
+    <% livres.forEach(l => { %>
+      <li><a href="/livres/<%= l.id %>"><%= l.titre %></a> (<%= l.annee_publication || 'année inconnue' %>)</li>
+    <% }) %>
+  </ul>
+<% } %>
+<a href="/auteurs" class="btn">Retour à la liste</a>
+<%- include('../../partials/footer') %>

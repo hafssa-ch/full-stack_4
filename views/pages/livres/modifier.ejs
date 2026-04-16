@@ -1,0 +1,21 @@
+
+<%- include('../../partials/header') %>
+<h2>Modifier un livre</h2>
+<form action="/livres/<%= livre.id %>/modifier" method="POST" class="form">
+  <label>Titre : <input type="text" name="titre" value="<%= livre.titre %>" required></label>
+  <label>Auteur :
+    <select name="auteur_id" required>
+      <% auteurs.forEach(a => { %>
+        <option value="<%= a.id %>" <%= a.id == livre.auteur_id ? 'selected' : '' %>><%= a.prenom %> <%= a.nom %></option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Année de publication : <input type="number" name="annee_publication" value="<%= livre.annee_publication || '' %>"></label>
+  <label>Genre : <input type="text" name="genre" value="<%= livre.genre || '' %>"></label>
+  <label>ISBN : <input type="text" name="isbn" value="<%= livre.isbn || '' %>"></label>
+  <label>Résumé : <textarea name="resume" rows="4"><%= livre.resume || '' %></textarea></label>
+  <label>Disponible : <input type="checkbox" name="disponible" <%= livre.disponible ? 'checked' : '' %>></label>
+  <button type="submit" class="btn">Enregistrer</button>
+  <a href="/livres/<%= livre.id %>" class="btn">Annuler</a>
+</form>
+<%- include('../../partials/footer') %>
